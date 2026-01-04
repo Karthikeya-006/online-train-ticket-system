@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Ticket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SAME CSS (UNCHANGED) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="script.js"></script>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="navbar">
+    <h1 class="logo">🚆 TrainBooking</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Trains</a>
+        <a href="mybookings.html">My Bookings</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<!-- ================= BOOKING FORM ================= -->
+<section class="form-container">
+    <h2>Book Train Ticket</h2>
+
+    <form action="../backend/bookTicket.php" method="POST">
+        <!-- hidden fields (will be filled from backend later) -->
+        <input type="hidden" name="train_id" value="">
+
+        <input type="text" name="train_name" placeholder="Train Name" readonly>
+
+        <input type="text" name="source" placeholder="Source" readonly>
+
+        <input type="text" name="destination" placeholder="Destination" readonly>
+
+        <input type="date" name="travel_date" readonly>
+
+        <input type="number" name="passengers" placeholder="Number of Passengers" min="1" required>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+</section>
+
+</body>
+</html>

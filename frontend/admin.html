@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SAME CSS (UNCHANGED) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="script.js"></script>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="navbar">
+    <h1 class="logo">🚆 TrainBooking - Admin</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="../backend/logout.php">Logout</a>
+    </nav>
+</header>
+
+<!-- ================= ADD TRAIN FORM ================= -->
+<section class="form-container">
+    <h2>Add New Train</h2>
+
+    <form action="../backend/adminAddTrain.php" method="POST">
+        <input type="text" name="train_no" placeholder="Train Number" required>
+
+        <input type="text" name="train_name" placeholder="Train Name" required>
+
+        <input type="text" name="source" placeholder="Source Station" required>
+
+        <input type="text" name="destination" placeholder="Destination Station" required>
+
+        <input type="date" name="travel_date" required>
+
+        <input type="number" name="seats" placeholder="Total Seats" min="1" required>
+
+        <button type="submit">Add Train</button>
+    </form>
+</section>
+
+</body>
+</html>
