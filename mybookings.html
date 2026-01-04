@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SAME CSS (UNCHANGED) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<script src="script.js"></script>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="navbar">
+    <h1 class="logo">🚆 TrainBooking</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Trains</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<!-- ================= BOOKINGS ================= -->
+<section class="form-container">
+    <h2>My Bookings</h2>
+
+    <!-- bookings will be loaded here -->
+    <div id="bookingResults">
+        <p>Loading your bookings...</p>
+    </div>
+</section>
+
+<script>
+fetch("../backend/myBookings.php")
+    .then(res => res.json())
+    .then(data => {
+        const container = document.getElementById("bookingResults");
+        container.innerHTML = "";
+
+        if (data.length === 0) {
+            container.innerHTML = "<p>No bookings found.</p>";
+            return;
+        }
+
+        data.forEach(b => {
+            container.innerHTML += `
+                <p>
+                    🚆 <b>${b.train_name}</b><br>
+                    ${b.source} ➝ ${b.destination}<br>
+                    Date: ${b.travel_date}
+                </p>
+                <hr>
+            `;
+        });
+    });
+</script>
+
+</body>
+</html>
